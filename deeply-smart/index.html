@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Deeply Smart</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deeply Smart">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14112B">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{--bg:#14112B;--bg2:#1E1A3D;--panel:#231F47;--stroke:#373163;--text:#F2F0FF;--sub:#A29DC9;--accent:#8C7BFF;--gold:#FFC94A}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%;background:radial-gradient(120% 80% at 50% 0%,#2A2360 0%,var(--bg) 60%) fixed;color:var(--text);overscroll-behavior:none}
+  body{font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);touch-action:manipulation}
+  button{font:inherit;color:inherit;cursor:pointer}
+  #app{max-width:520px;margin:0 auto;padding:14px 16px 24px;min-height:100vh;display:flex;flex-direction:column}
+  .sub{color:var(--sub)}
+  .panel{background:var(--panel);border:1px solid var(--stroke);border-radius:18px}
+  .btn{border:1px solid var(--stroke);background:var(--panel);border-radius:14px;padding:14px;font-weight:800;font-size:16px;width:100%}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(140,123,255,.35)}
+  .btn.ghost{background:none}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.4}
+  /* Home */
+  .logo{width:96px;height:96px;border-radius:24px;display:block;margin:28px auto 10px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  h1{text-align:center;font-size:40px;margin:6px 0 2px;letter-spacing:.5px}
+  .tag{text-align:center;color:var(--sub);margin:0 0 22px;font-size:15px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+  .stat{padding:12px 6px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--sub)}
+  .how{padding:14px 16px;font-size:14px;line-height:1.45}
+  .how h3{margin:0 0 6px;font-size:15px}
+  .tiers{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+  .tierrow{display:flex;align-items:center;gap:8px;font-size:13px}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-weight:800;font-size:12px;white-space:nowrap}
+  /* Round */
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .x{width:40px;height:40px;border:none;background:none;font-size:22px;color:var(--sub);border-radius:10px}
+  .prog{flex:1;display:flex;gap:5px}
+  .prog i{flex:1;height:6px;border-radius:3px;background:var(--stroke)}
+  .prog i.done{background:var(--accent)}.prog i.now{background:var(--text)}
+  .score{font-weight:800;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+  .qcard{padding:20px 18px 18px;position:relative;overflow:hidden}
+  .qnum{font-size:12px;font-weight:800;color:var(--sub);letter-spacing:1px}
+  .q{font-size:26px;font-weight:800;margin:6px 0 16px;line-height:1.2}
+  .timer{height:8px;border-radius:4px;background:var(--stroke);overflow:hidden;margin-bottom:6px}
+  .timer i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#B9AEFF);transform-origin:left;border-radius:4px}
+  .timer.low i{background:linear-gradient(90deg,#FF6B6B,#FF9F6B)}
+  .tleft{font-size:12px;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
+  .inrow{display:flex;gap:8px;margin-top:14px}
+  input.ans{flex:1;min-width:0;font:inherit;font-size:19px;font-weight:700;padding:14px;border-radius:14px;border:2px solid var(--stroke);
+    background:var(--bg2);color:var(--text);outline:none}
+  input.ans:focus{border-color:var(--accent)}
+  .go{width:64px;flex:none;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:22px;font-weight:900}
+  .skip{margin-top:10px;border:none;background:none;color:var(--sub);font-weight:700;font-size:14px;width:100%;padding:8px}
+  .reveal{text-align:center;padding:6px 0 0}
+  .reveal .your{font-size:22px;font-weight:800;margin:6px 0}
+  .reveal .pts{font-size:44px;font-weight:900;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+  .bigchip{font-size:15px;padding:7px 16px}
+  .lists{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;text-align:left}
+  .lists div{padding:10px 12px;font-size:13px;line-height:1.5}
+  .lists b{display:block;font-size:11px;color:var(--sub);letter-spacing:.6px;margin-bottom:2px}
+  .valid{margin-top:8px;border:none;background:none;color:var(--accent);font-weight:700;font-size:13px;text-decoration:underline}
+  .pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  .shake{animation:shake .35s}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  /* Results */
+  .total{text-align:center;padding:22px 16px}
+  .total .n{font-size:58px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+  .total .t{font-size:20px;font-weight:800;margin-top:8px}
+  .rows{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+  .r{display:flex;align-items:center;gap:10px;padding:11px 12px}
+  .r .grow{flex:1;min-width:0}.r .qq{font-size:12px;color:var(--sub)}.r .aa{font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .r .p{font-weight:900;font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
+  .new{color:var(--gold);font-weight:800;font-size:14px;margin-top:6px}
+  .foot{margin-top:auto;padding-top:20px;text-align:center;font-size:11px;color:var(--sub);opacity:.75}
+  @media (prefers-reduced-motion: reduce){.pop,.shake{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js?v=1"></script>
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ROUND = 7, SECONDS = 25;
+
+// ---------- Rarity tiers ----------
+// Position in each prompt's list (0 = most obvious) decides the tier.
+const TIERS = [
+  { name: 'Obvious', pts: 5, upTo: 0.06, color: '#7E7A9E' },
+  { name: 'Common', pts: 15, upTo: 0.18, color: '#5B8DEF' },
+  { name: 'Solid', pts: 30, upTo: 0.35, color: '#3CC6A8' },
+  { name: 'Rare', pts: 50, upTo: 0.55, color: '#B07CFF' },
+  { name: 'Deep', pts: 75, upTo: 0.78, color: '#FF7DB8' },
+  { name: 'Deeply Smart', pts: 100, upTo: 1.01, color: '#FFC94A' },
+];
+const MISS = { name: 'Not on the list', pts: 0, color: '#4A4570' };
+const tierChip = (t, cls = '') => `<span class="chip ${cls}" style="background:${t.color}22;color:${t.color};border:1px solid ${t.color}66">${t.pts >= 100 ? '★ ' : ''}${esc(t.name)}</span>`;
+
+// ---------- Prompt bank ----------
+function norm(s) {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
+    .replace(/^(the|a|an) /, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+}
+const BANK = window.PROMPTS.map((p, idx) => {
+  const answers = [], keys = new Map();
+  for (const item of p.a.split(',')) {
+    const forms = item.split('/').map((f) => f.trim()).filter(Boolean);
+    const k0 = norm(forms[0]);
+    if (!k0 || keys.has(k0)) continue;
+    const rank = answers.length;
+    answers.push(forms[0]);
+    for (const f of forms) {
+      const k = norm(f);
+      if (!k) continue;
+      for (const v of [k, k + 's', k + 'es', k.endsWith('s') ? k.slice(0, -1) : null, k.endsWith('ies') ? k.slice(0, -3) + 'y' : null])
+        if (v && !keys.has(v)) keys.set(v, rank);
+    }
+  }
+  return { id: idx, q: p.q, answers, keys };
+});
+function lev(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < best) best = cur[j];
+    }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function match(prompt, text) {
+  const k = norm(text);
+  if (!k) return null;
+  if (prompt.keys.has(k)) return prompt.keys.get(k);
+  const max = k.length <= 4 ? 0 : k.length <= 7 ? 1 : 2;
+  if (!max) return null;
+  let best = null, bestD = max + 1;
+  for (const [key, rank] of prompt.keys) {
+    if (key.length < 4) continue;
+    const d = lev(k, key, max);
+    if (d < bestD || (d === bestD && best != null && rank < best)) { bestD = d; best = rank; }
+  }
+  return bestD <= max ? best : null;
+}
+function tierFor(prompt, rank) {
+  const f = rank / prompt.answers.length;
+  return TIERS.find((t) => f < t.upTo);
+}
+
+// ---------- Storage ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('deeplysmart.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('deeplysmart.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+let stats = Object.assign({ rounds: 0, best: 0, total: 0, genius: 0 }, store.get('stats', {}));
+function nextPrompts() {
+  let bag = store.get('bag', []).filter((i) => i < BANK.length);
+  if (bag.length < ROUND) {
+    const recent = new Set(bag);
+    const fresh = BANK.map((p) => p.id).filter((i) => !recent.has(i));
+    for (let i = fresh.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [fresh[i], fresh[j]] = [fresh[j], fresh[i]]; }
+    bag = bag.concat(fresh);
+  }
+  const pick = bag.slice(0, ROUND);
+  store.set('bag', bag.slice(ROUND));
+  return pick.map((i) => BANK[i]);
+}
+
+// ---------- Sound ----------
+let actx = null;
+function beep(freqs, dur = 0.12, type = 'sine', gain = 0.12) {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * dur * 0.8;
+      o.type = type; o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + dur * 1.6);
+      o.start(t); o.stop(t + dur * 1.7);
+    });
+  } catch (e) {}
+}
+const sfx = {
+  tier: (t) => beep(t.pts >= 100 ? [523, 659, 784, 1047, 1319] : t.pts >= 50 ? [523, 659, 784] : [523, 659]),
+  miss: () => beep([196, 165], 0.14, 'triangle', 0.1),
+  tick: () => beep([880], 0.04, 'square', 0.03),
+};
+
+// ---------- Game ----------
+const game = { prompts: [], i: 0, results: [], phase: 'home', deadline: 0, timer: null };
+
+function home() {
+  game.phase = 'home'; stopTimer();
+  const avg = stats.rounds ? Math.round(stats.total / stats.rounds) : 0;
+  $('#app').innerHTML = `
+    <img class="logo" src="icon-192.png" alt="">
+    <h1>Deeply Smart</h1>
+    <p class="tag">Anyone knows the obvious answer.<br>How deep can you go?</p>
+    <button class="btn primary" id="play">Play a round</button>
+    <div class="stats">
+      <div class="panel stat"><b>${stats.rounds}</b><span>Rounds</span></div>
+      <div class="panel stat"><b>${stats.best}</b><span>Best score</span></div>
+      <div class="panel stat"><b>${avg}</b><span>Average</span></div>
+    </div>
+    <div class="panel how">
+      <h3>How to play</h3>
+      Seven prompts, ${SECONDS} seconds each. Type any correct answer — but the less obvious it is, the more it scores.
+      <div class="tiers">${TIERS.slice().reverse().map((t) => `<div class="tierrow">${tierChip(t)}<span class="sub">${t.pts} pts</span></div>`).join('')}</div>
+    </div>
+    <div class="foot">${BANK.length} categories · ${BANK.reduce((n, p) => n + p.answers.length, 0).toLocaleString()} answers</div>`;
+  $('#play').onclick = start;
+}
+
+function start() {
+  game.prompts = nextPrompts(); game.i = 0; game.results = [];
+  ask();
+}
+
+function header() {
+  const score = game.results.reduce((n, r) => n + r.pts, 0);
+  return `<div class="top"><button class="x" id="quit" aria-label="Quit round">✕</button>
+    <div class="prog">${game.prompts.map((_, k) => `<i class="${k < game.results.length ? 'done' : k === game.i ? 'now' : ''}"></i>`).join('')}</div>
+    <div class="score">${score}</div></div>`;
+}
+function bindQuit() { $('#quit').onclick = () => { stopTimer(); home(); }; }
+
+function ask() {
+  game.phase = 'ask';
+  const p = game.prompts[game.i];
+  $('#app').innerHTML = header() + `
+    <div class="panel qcard pop">
+      <div class="qnum">PROMPT ${game.i + 1} OF ${ROUND}</div>
+      <div class="q">${esc(p.q)}</div>
+      <div class="timer" id="tm"><i id="tbar"></i></div><div class="tleft" id="tleft">${SECONDS}s</div>
+      <form class="inrow" id="f" autocomplete="off">
+        <input class="ans" id="in" type="text" placeholder="Your answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="60">
+        <button class="go" type="submit" aria-label="Submit">→</button>
+      </form>
+      <button class="skip" id="skip">Skip</button>
+    </div>`;
+  bindQuit();
+  const input = $('#in');
+  input.focus();
+  $('#f').onsubmit = (e) => { e.preventDefault(); if (input.value.trim()) submit(input.value); else { $('#f').classList.remove('shake'); void $('#f').offsetWidth; $('#f').classList.add('shake'); } };
+  $('#skip').onclick = () => submit('');
+  game.deadline = performance.now() + SECONDS * 1000;
+  let lastSec = SECONDS;
+  stopTimer();
+  const tick = () => {
+    if (game.phase !== 'ask') return;
+    const left = Math.max(0, game.deadline - performance.now());
+    const bar = $('#tbar'); if (!bar) return;
+    bar.style.transform = `scaleX(${left / (SECONDS * 1000)})`;
+    const sec = Math.ceil(left / 1000);
+    $('#tleft').textContent = sec + 's';
+    $('#tm').classList.toggle('low', sec <= 5);
+    if (sec !== lastSec && sec <= 5 && sec > 0) sfx.tick();
+    lastSec = sec;
+    if (left <= 0) { submit($('#in').value); return; }
+    game.timer = requestAnimationFrame(tick);
+  };
+  game.timer = requestAnimationFrame(tick);
+}
+function stopTimer() { if (game.timer) cancelAnimationFrame(game.timer); game.timer = null; }
+
+function submit(text) {
+  if (game.phase !== 'ask') return;
+  stopTimer();
+  game.phase = 'reveal';
+  const p = game.prompts[game.i], raw = text.trim(), rank = raw ? match(p, raw) : null;
+  const tier = rank == null ? MISS : tierFor(p, rank);
+  const res = { prompt: p, text: raw, rank, tier, pts: tier.pts, shown: rank == null ? raw : p.answers[rank] };
+  game.results.push(res);
+  rank == null ? sfx.miss() : sfx.tier(tier);
+  if (document.activeElement) document.activeElement.blur();
+  reveal(res);
+}
+
+function reveal(res) {
+  const p = res.prompt, n = p.answers.length;
+  const deep = p.answers.slice(Math.floor(n * 0.6));
+  const picks = [];
+  while (picks.length < 3 && deep.length) picks.push(deep.splice(Math.floor(Math.random() * deep.length), 1)[0]);
+  const last = game.i === ROUND - 1;
+  $('#app').innerHTML = header() + `
+    <div class="panel qcard">
+      <div class="qnum">PROMPT ${game.i + 1} OF ${ROUND}</div>
+      <div class="q" style="font-size:20px;margin-bottom:4px">${esc(p.q)}</div>
+      <div class="reveal">
+        <div class="your">${res.text ? esc(res.shown) : '<span class="sub">No answer</span>'}</div>
+        <div class="pop">${tierChip(res.tier, 'bigchip')}</div>
+        <div class="pts pop" style="color:${res.tier.color}">+${res.pts}</div>
+        ${res.rank == null && res.text ? `<div class="sub" style="font-size:13px">We don't have that one. Sure it's right?</div><button class="valid" id="valid">Count it anyway (+30)</button>` : ''}
+        <div class="lists">
+          <div class="panel"><b>MOST OBVIOUS</b>${p.answers.slice(0, 3).map(esc).join('<br>')}</div>
+          <div class="panel"><b>DEEP CUTS</b>${picks.map(esc).join('<br>')}</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn primary" id="next" style="margin-top:14px">${last ? 'See results' : 'Next prompt'}</button>`;
+  bindQuit();
+  const v = $('#valid');
+  if (v) v.onclick = () => { res.tier = TIERS[2]; res.pts = 30; res.manual = true; reveal(res); };
+  $('#next').onclick = () => { if (last) results(); else { game.i++; ask(); } };
+}
+
+function results() {
+  game.phase = 'results';
+  const total = game.results.reduce((n, r) => n + r.pts, 0);
+  const isBest = total > stats.best;
+  stats.rounds++; stats.total += total; stats.best = Math.max(stats.best, total);
+  stats.genius += game.results.filter((r) => r.pts >= 100).length;
+  store.set('stats', stats);
+  const titles = [[500, 'Deeply Smart'], [400, 'Brilliant'], [300, 'Clever'], [200, 'Sharp'], [100, 'Curious'], [0, 'Warming up']];
+  const title = titles.find(([n]) => total >= n)[1];
+  $('#app').innerHTML = `
+    <div class="panel total pop">
+      <div class="sub" style="font-weight:800;font-size:12px;letter-spacing:1px">ROUND SCORE</div>
+      <div class="n">${total}</div>
+      <div class="sub" style="font-size:13px">out of ${ROUND * 100}</div>
+      <div class="t">${title}</div>
+      ${isBest && stats.rounds > 1 ? '<div class="new">★ New best score!</div>' : ''}
+    </div>
+    <div class="rows">${game.results.map((r) => `<div class="panel r">
+      <div class="grow"><div class="qq">${esc(r.prompt.q)}</div><div class="aa">${r.text ? esc(r.shown) : '<span class="sub">—</span>'}</div></div>
+      ${tierChip(r.tier)}<div class="p" style="color:${r.tier.color}">${r.pts}</div></div>`).join('')}</div>
+    <button class="btn primary" id="again">Play again</button>
+    <button class="btn ghost" id="home" style="margin-top:8px">Home</button>`;
+  $('#again').onclick = start;
+  $('#home').onclick = home;
+  if (isBest) sfx.tier(TIERS[5]);
+}
+
+home();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
